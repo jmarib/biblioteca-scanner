@@ -42,12 +42,12 @@
 </head>
 <body>
   <main>
-    <h1>📚 Mi biblioteca</h1>
-    <p>Escanea el código de barras ISBN de un libro para añadirlo a tu colección.</p>
+    <h1>Biblioteca JMB</h1>
+    <p>Escaneja el codi de barres per a afegir un llibre a la teva col·lecció.</p>
 
-    <button id="iniciar" onclick="iniciarEscaner()">📷 ESCANEAR LIBRO</button>
+    <button id="iniciar" onclick="iniciarEscaner()">ESCANEJAR LLIBRE</button>
     <div id="reader"></div>
-    <p id="estado">Pulsa el botón para activar la cámara.</p>
+    <p id="estado">Prem el botó per activar la càmera.</p>
   </main>
 
   <script>
@@ -69,7 +69,7 @@
       }
 
       scanner = new Html5Qrcode("reader");
-      estado("Solicitando acceso a la cámara...");
+      estado("Solicitant acces a la càmera...");
 
       try {
         await scanner.start(
@@ -86,7 +86,7 @@
             }
 
             procesando = true;
-            estado("¡ISBN leído! Abriendo tu biblioteca...");
+            estado("¡ISBN llegit! Obrint la teva biblioteca...");
 
             try {
               await scanner.stop();
@@ -97,7 +97,7 @@
           function(error) {}
         );
 
-        estado("Enfoca el código de barras de la parte trasera del libro.");
+        estado("Enfoca el codi de barres del llibre.");
       } catch (error) {
         scanner = null;
         estado("No se ha podido abrir la cámara. Comprueba los permisos de Chrome.");
